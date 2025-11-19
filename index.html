@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enter</title>
+
+    <style>
+
+    /* ------------------------------
+       FONTS
+    ------------------------------- */
+
+    @font-face {
+        font-family: 'FFX';
+        src: url('finalf.ttf') format('truetype');
+    }
+
+    @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@200;400;600&display=swap');
+
+    :root {
+        --blue-deep: #00121f;
+        --blue-mid: #003b6f;
+        --blue-light: #4aa8ff;
+        --gold: #34bff6;
+        --white-soft: #f8f8ff;
+        --panel-glow: rgba(74,168,255,0.4);
+    }
+
+    /* ------------------------------
+       BACKGROUND
+    ------------------------------- */
+
+    body, html {
+    margin: 0;
+    padding: 0;
+    height: 100vh;
+    position: relative;
+
+        /* Place the animated GIF and linear vignette above the radial glow, and center the
+           radial gradient so the bright circle appears behind the layout instead of over it. */
+        background:
+            url('WG8P.gif') repeat,
+            linear-gradient(180deg, var(--blue-deep), #06233a 70%, var(--blue-deep)),
+            radial-gradient(circle at center center, var(--blue-light) 0%, transparent 55%);
+        background-size: auto, cover, cover;
+        background-attachment: fixed;
+        background-repeat: repeat, no-repeat, no-repeat;
+
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+
+        color: var(--white-soft);
+        font-family: 'Montserrat', sans-serif;
+        overflow: hidden;
+
+    }
+
+    /* Soft floating particles aesthetic */
+    body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        opacity: 0.25;
+        animation: float 12s infinite linear;
+        pointer-events: none;
+        z-index: 0;
+    
+
+    }
+
+    @keyframes float {
+        from { transform: translateY(0); }
+        to { transform: translateY(-100px); }
+    }
+
+    /* ------------------------------
+       CONTAINER
+    ------------------------------- */
+
+    .enter-box {
+        position: relative;
+        z-index: 10;
+        padding: 40px 20px;
+        backdrop-filter: blur(6px);
+        background: rgba(0, 15, 30, 0.40);
+        border: 2px solid rgba(255,255,255,0.15);
+        border-radius: 12px;
+        box-shadow: 0 0 25px rgba(101, 179, 252, 0.25);
+        max-width: 480px;
+        width: 90%;
+        animation: fadeIn 2.3s ease;
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(10px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ------------------------------
+       LOGO
+    ------------------------------- */
+
+    .logo {
+        width: 90%;
+        max-width: 380px;
+        margin: 0 auto 30px auto;
+        display: block;
+        filter: drop-shadow(0 0 18px rgba(74,168,255,0.35));
+        animation: logoFloat 6s infinite ease-in-out;
+    }
+
+    @keyframes logoFloat {
+        0% { transform: scale(1) translateY(0); }
+        50% { transform: scale(1.03) translateY(-4px); }
+        100% { transform: scale(1) translateY(0); }
+    }
+
+    /* ------------------------------
+       SUBTEXT
+    ------------------------------- */
+
+    .subtitle {
+        font-size: 14px;
+        letter-spacing: 3px;
+        opacity: 0.85;
+        margin-bottom: 40px;
+        text-shadow: 0 0 6px var(--panel-glow);
+        font-family: 'FFX';
+    }
+
+    /* ------------------------------
+       START BUTTON (FFX menu style)
+    ------------------------------- */
+
+    .start-btn {
+        display: inline-block;
+        padding: 14px 40px;
+        text-decoration: none;
+        font-family: 'FFX';
+        font-size: 22px;
+
+        color: var(--white-soft);
+        border: 2px solid var(--white-soft);
+
+        background: rgba(0, 0, 0, 0.35);
+        transition: 0.25s;
+        letter-spacing: 2px;
+        box-shadow: 0 0 12px rgba(255,255,255,0.15);
+
+        text-transform: uppercase;
+    }
+
+    .start-btn:hover {
+        background: rgba(255,255,255,0.9);
+        color: #002032;
+        border-color: #ffffff;
+        box-shadow: 0 0 20px var(--gold);
+        transform: scale(1.05);
+    }
+
+    </style>
+</head>
+
+<body>
+
+<div class="enter-box">
+
+    <img class="logo" src="ffx.webp" alt="FFX logo">
+
+    <p class="subtitle">PRESS START</p>
+
+    <a href="home.html" class="start-btn">Start</a>
+</div>
+
+</body>
+</html>
